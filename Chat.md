@@ -1,46 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Chat 도메인</h1>
-<p>실시간 채팅과 AI 기반 욕설 모더레이션을 담당하는 도메인입니다.</p>
-<ul>
-<li><strong>실시간 채팅</strong> — STOMP over WebSocket, Redis Pub/Sub fan-out</li>
-<li><strong>AI 모더레이션</strong> — Redis Streams 기반 비동기 워커 + Hugging Face 혐오표현 분류</li>
-</ul>
-<hr>
-<h2>목차</h2>
-<ol>
-<li><a href="https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EC%84%A4%EA%B3%84-%EB%AA%A9%ED%91%9C">설계 목표</a></li>
-<li><a href="https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EB%AA%A8%EB%93%88-%EA%B5%AC%EC%A1%B0">모듈 구조</a></li>
-<li><a href="https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%B1%84%ED%8C%85-%ED%9D%90%EB%A6%84">실시간 채팅 흐름</a></li>
-<li><a href="https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#ai-%EB%AA%A8%EB%8D%94%EB%A0%88%EC%9D%B4%EC%85%98-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8">AI 모더레이션 파이프라인</a></li>
-<li><a href="https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EC%9D%B8%EC%A6%9D">인증</a></li>
-<li><a href="https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8">데이터 모델</a></li>
-<li><a href="https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EC%A3%BC%EC%9A%94-%EC%84%A4%EA%B3%84-%EA%B2%B0%EC%A0%95">주요 설계 결정</a></li>
-<li><a href="https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85">트러블슈팅</a></li>
-<li><a href="https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%ED%96%A5%ED%9B%84-%EA%B3%BC%EC%A0%9C">향후 과제</a></li>
-</ol>
-<hr>
-<h2>설계 목표</h2>
-
-목표 | 접근
--- | --
-채팅 지연 최소화 | 모더레이션을 채팅 전송 경로에서 분리 (사후 처리)
-수평 확장 | WebSocket 세션은 인스턴스에 종속 → Redis Pub/Sub 로 인스턴스 간 fan-out
-AI 지연 흡수 | Redis Streams 큐 + 별도 컨슈머 → 외부 AI 호출이 채팅을 막지 않음
-대용량 로그 | chat_logs 를 created_at 기준 RANGE 파티셔닝
-
-
-<hr>
-<h2>참고</h2>
-<ul>
-<li><strong>채팅 엔드포인트</strong> — WebSocket <code>/ws/chat</code> (native, SockJS 미사용)</li>
-<li><strong>발행</strong> — <code>/app/streams/{streamId}/chat</code></li>
-<li><strong>구독</strong> — <code>/topic/streams/{streamId}</code></li>
-<li><strong>Redis 채널</strong> — <code>stream:events:{streamId}</code> (도메인 공용)</li>
-<li><strong>모더레이션 큐</strong> — Redis Streams <code>moderation:chat</code>, 컨슈머 그룹 <code>moderation-workers</code></li>
-</ul></body></html><!--EndFragment-->
-</body>
-</html># Chat 도메인
+# Chat 도메인
 
 실시간 채팅과 AI 기반 욕설 모더레이션을 담당하는 도메인입니다.
 
@@ -51,15 +9,15 @@ AI 지연 흡수 | Redis Streams 큐 + 별도 컨슈머 → 외부 AI 호출이 
 
 ## 목차
 
-1. [[설계 목표](https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EC%84%A4%EA%B3%84-%EB%AA%A9%ED%91%9C)](#설계-목표)
-2. [[모듈 구조](https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EB%AA%A8%EB%93%88-%EA%B5%AC%EC%A1%B0)](#모듈-구조)
-3. [[실시간 채팅 흐름](https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%B1%84%ED%8C%85-%ED%9D%90%EB%A6%84)](#실시간-채팅-흐름)
-4. [[AI 모더레이션 파이프라인](https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#ai-%EB%AA%A8%EB%8D%94%EB%A0%88%EC%9D%B4%EC%85%98-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)](#ai-모더레이션-파이프라인)
-5. [[인증](https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EC%9D%B8%EC%A6%9D)](#인증)
-6. [[데이터 모델](https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8)](#데이터-모델)
-7. [[주요 설계 결정](https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%EC%A3%BC%EC%9A%94-%EC%84%A4%EA%B3%84-%EA%B2%B0%EC%A0%95)](#주요-설계-결정)
-8. [[트러블슈팅](https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)](#트러블슈팅)
-9. [[향후 과제](https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%ED%96%A5%ED%9B%84-%EA%B3%BC%EC%A0%9C)](#향후-과제)
+1. [설계 목표](#설계-목표)
+2. [모듈 구조](#모듈-구조)
+3. [실시간 채팅 흐름](#실시간-채팅-흐름)
+4. [AI 모더레이션 파이프라인](#ai-모더레이션-파이프라인)
+5. [인증](#인증)
+6. [데이터 모델](#데이터-모델)
+7. [주요 설계 결정](#주요-설계-결정)
+8. [트러블슈팅](#트러블슈팅)
+9. [향후 과제](#향후-과제)
 
 ---
 
@@ -183,7 +141,7 @@ ChatStompApi ──▶ ChatSendUseCase (ChatCommandService)
                 │
                 ├─ ModerationPort.classify(message)
                 │       └─ HuggingFaceClientAdapter ──▶ HF Space  POST /classify
-                │                                              ([smilegate-ai/kor_unsmile](https://huggingface.co/smilegate-ai/kor_unsmile))
+                │                                              (smilegate-ai/kor_unsmile)
                 │
                 └─ isHate == true 이면
                         ├─ chat_logs.is_blocked = true, block_reason = 라벨
@@ -282,7 +240,7 @@ CREATE TABLE chat.blacklist (
 );
 ```
 
-반복 위반자 제재용 테이블입니다. (누적 차단 횟수 기반 자동 제재는 [[향후 과제](https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%ED%96%A5%ED%9B%84-%EA%B3%BC%EC%A0%9C)](#향후-과제) 참고)
+반복 위반자 제재용 테이블입니다. (누적 차단 횟수 기반 자동 제재는 [향후 과제](#향후-과제) 참고)
 
 ---
 
@@ -351,7 +309,7 @@ public record ChatMessage(String streamId, ...) {
 
 **원인** — 부모 테이블만 `PARTITION BY RANGE` 로 생성되고, **자식 파티션이 없었음**. PostgreSQL 은 해당 범위의 파티션이 없으면 INSERT 를 거부합니다.
 
-**해결** — 월별 파티션 + DEFAULT 파티션 생성. (자동 생성은 [[향후 과제](https://claude.ai/chat/444f42af-9796-4c66-93a6-7fa32f1f6c7c#%ED%96%A5%ED%9B%84-%EA%B3%BC%EC%A0%9C)](#향후-과제))
+**해결** — 월별 파티션 + DEFAULT 파티션 생성. (자동 생성은 [향후 과제](#향후-과제))
 
 ```sql
 CREATE TABLE chat.chat_logs_2026_07 PARTITION OF chat.chat_logs
