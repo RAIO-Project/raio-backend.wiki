@@ -33,5 +33,6 @@
 ### 📚 Guides
 - 📘 [[Batch Guide]]
 - 💳 [[Payment Guide]]
+- 🔥 [[Payment Load Test]]
 - 🚀 [[Deployment]]
 - 🛡️ [[Security]]

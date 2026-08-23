@@ -75,7 +75,8 @@ RAIO Backend는 **Hexagonal Architecture**, **Multi Module**, **Domain-Driven De
 | Guide | Description |
 |-------|-------------|
 | 📘 [[Batch Guide]] | Batch 개발 가이드 |
-| 💳 [[Payment Guide]] | 결제 도메인 구조 · API · 부하테스트 |
+| 💳 [[Payment Guide]] | 결제 도메인 구조 · API · 프로세스 |
+| 🔥 [[Payment Load Test]] | Mock PG로 찾은 커넥션 풀 데드락 |
 | 🚀 [[Deployment]] | Railway 배포 |
 | 🛡️ [[Security]] | 보안 정책 |
 
