@@ -64,8 +64,10 @@ pending: 0,  0, 30, 30, 30, 30, 30, 30, 30, 30, 30, 0, ...   ← 대기열도 �
 넣는 법: 이 위키 페이지를 GitHub 웹 에디터로 열어서 이미지를 본문에
 드래그 앤 드롭하면 자동으로 업로드되고 아래와 같은 형식으로 삽입된다.
 -->
+<img width="800" alt="30 threads, pool=10 — 대기(pending)가 30까지 튀는 구간"  src="https://github.com/user-attachments/assets/155e3578-7100-4204-a43d-5510933099db" />
 
-<img width="1400" height="500" alt="image" src="https://github.com/user-attachments/assets/50053626-d9e1-41e2-8661-a3aaa97c1b2a" />
+*그림 1 — pool=10일 때 대기가 30까지 튀는 첫 번째 부하 구간*
+<img width="1348" height="500" alt="image" src="https://github.com/user-attachments/assets/db612aac-bbc0-4ecf-9d0f-3098dfb5db17" />
 
 > [!NOTE]
 > 위 스크린샷 — active가 풀 최댓값(20)에, pending이 30에 못 박힌 채 부하가 끝날 때까지 단 한 칸도 움직이지 않는다. 정상적인 "풀 부족"이라면 완료되는 요청이 생길 때마다 두 값이 오르내려야 하므로, 이 완전한 수평선 자체가 데드락의 증거다.
