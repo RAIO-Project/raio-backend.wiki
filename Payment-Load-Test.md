@@ -17,7 +17,7 @@
 
 ## 배경
 
-`POST /payment/payments/confirm`은 외부 PG(Toss)를 실제로 호출하기 때문에 그동안 부하테스트 대상에서 제외되어 있었다. 이번에 **Mock PG를 만들어 confirm까지 포함한 전체 흐름을 부하테스트**했고, 그 과정에서 풀 크기로는 해결되지 않는 실제 동시성 결함을 찾았다. 도메인 구조와 API 전체는 [[Payment Guide]] 참고.
+`POST /payment/payments/confirm`은 외부 PG(Toss)를 실제로 호출하기 때문에 그동안 부하테스트 대상에서 제외되어 있었다. 이번에 **Mock PG를 만들어 confirm까지 포함한 전체 흐름을 부하테스트**했고, 그 과정에서 풀 크기로는 해결되지 않는 실제 동시성 결함을 찾았다. 도메인 구조와 API 전체는 [[Payment]] 참고.
 
 ---
 

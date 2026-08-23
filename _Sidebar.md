@@ -24,7 +24,7 @@
 - 🚨 [[Exception]]
 
 ### 💳 Domains
-- 💰 [[Payment Guide\|Payment]]
+- 💰 [[Payment]]
 - 👤 [[User]]
 - 🎁 [[Donation]]
 - 💬 [[Chat]]
@@ -32,7 +32,6 @@
 
 ### 📚 Guides
 - 📘 [[Batch Guide]]
-- 💳 [[Payment Guide]]
 - 🔥 [[Payment Load Test]]
 - 🚀 [[Deployment]]
 - 🛡️ [[Security]]

@@ -60,7 +60,7 @@ RAIO Backend는 **Hexagonal Architecture**, **Multi Module**, **Domain-Driven De
 
 | Domain | Description |
 |--------|-------------|
-| 💰 [[Payment Guide\|Payment]] | 결제 · 지갑 · 정산 |
+| 💰 [[Payment]] | 결제 · 지갑 · 정산 |
 | 👤 [[User]] | 회원 |
 | 🎁 [[Donation]] | 후원 |
 | 💬 [[Chat]] | 채팅 · 모더레이션 |
@@ -75,7 +75,6 @@ RAIO Backend는 **Hexagonal Architecture**, **Multi Module**, **Domain-Driven De
 | Guide | Description |
 |-------|-------------|
 | 📘 [[Batch Guide]] | Batch 개발 가이드 |
-| 💳 [[Payment Guide]] | 결제 도메인 구조 · API · 프로세스 |
 | 🔥 [[Payment Load Test]] | Mock PG로 찾은 커넥션 풀 데드락 |
 | 🚀 [[Deployment]] | Railway 배포 |
 | 🛡️ [[Security]] | 보안 정책 |
