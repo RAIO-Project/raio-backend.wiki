@@ -1,4 +1,4 @@
-# Chat 도메인
+# 💬 Chat 도메인
 
 실시간 채팅과 AI 기반 욕설 모더레이션을 담당하는 도메인입니다.
 
@@ -271,7 +271,8 @@ AI 제공자를 교체하면 어댑터만 갈아끼우면 됩니다. 같은 이�
 
 ### 1. STOMP 세션 attribute 가 이후 프레임으로 전파되지 않음
 
-**증상** — 로그인 후 채팅을 보내도 서버가 반응하지 않음. CONNECT 시점 로그에는 인증 정보가 정상적으로 찍히는데, SEND 시점에는 `null`.
+> [!WARNING]
+> 로그인 후 채팅을 보내도 서버가 반응하지 않음. CONNECT 시점 로그에는 인증 정보가 정상적으로 찍히는데, SEND 시점에는 `null`.
 
 **원인** — `ChannelInterceptor` 에서 CONNECT 프레임의 `getSessionAttributes()` 에 담은 값이 이후 프레임(SEND)으로 전파되지 않음.
 
@@ -287,7 +288,8 @@ accessor.setUser(new StompPrincipal(userId, nickname));
 
 ### 2. relay 메시지의 `type` 필드가 JSON 에서 누락
 
-**증상** — 블라인드 처리가 화면에 반영되지 않고, 대신 **빈 익명 메시지**가 채팅에 추가됨.
+> [!WARNING]
+> 블라인드 처리가 화면에 반영되지 않고, 대신 **빈 익명 메시지**가 채팅에 추가됨.
 
 **원인** — Jackson 은 record 의 **컴포넌트만** 직렬화합니다. `type()` 을 메서드로 구현한 `ChatMessage`·`BlindMessage` 는 `type` 이 JSON 에 포함되지 않았고, 클라이언트의 기본값 폴백(`body.type ?? 'CHAT'`)에 걸려 BLIND 가 CHAT 으로 처리되었습니다.
 
@@ -305,7 +307,8 @@ public record ChatMessage(String streamId, ...) {
 
 ### 3. chat_logs INSERT 실패 — `no partition of relation found`
 
-**증상** — 채팅 저장 시 예외 발생.
+> [!WARNING]
+> 채팅 저장 시 예외 발생.
 
 **원인** — 부모 테이블만 `PARTITION BY RANGE` 로 생성되고, **자식 파티션이 없었음**. PostgreSQL 은 해당 범위의 파티션이 없으면 INSERT 를 거부합니다.
 
@@ -318,7 +321,8 @@ CREATE TABLE chat.chat_logs_2026_07 PARTITION OF chat.chat_logs
 
 ### 4. 닉네임이 "익명" 으로 표시
 
-**원인 두 가지가 겹침**
+> [!WARNING]
+> 닉네임이 항상 "익명" 으로 표시됨. 원인 두 가지가 겹쳐 있었음.
 
 1. Principal 에 `userId` 만 담고 `nickname` 을 담지 않음
 2. 서버의 `ChatMessage.nickname` 과 클라이언트가 읽는 `senderNickname` **필드명 불일치**

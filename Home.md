@@ -1,18 +1,20 @@
 # 🚀 RAIO Backend Wiki
 
-> Official documentation for the RAIO Backend Project.
+> Hexagonal Architecture · DDD · Multi Module 기반 라이브 스트리밍 백엔드
+
+![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3-6DB33F?logo=springboot&logoColor=white)
+![Spring Batch](https://img.shields.io/badge/Spring%20Batch-6DB33F?logo=spring&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![gRPC](https://img.shields.io/badge/gRPC-4285F4?logo=googlecloud&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![Railway](https://img.shields.io/badge/Railway-0B0D0E?logo=railway&logoColor=white)
+
+RAIO Backend는 **Hexagonal Architecture**, **Multi Module**, **Domain-Driven Design** 기반으로 설계된 라이브 스트리밍 플랫폼 백엔드입니다. 이 Wiki는 프로젝트의 아키텍처, 코어 모듈, 도메인, 개발 컨벤션을 문서화합니다.
 
 ---
 
-## 📖 Overview
-
-RAIO Backend는 **Hexagonal Architecture**, **Multi Module**, **Domain-Driven Design**, **Spring Boot**, **gRPC**, **Spring Batch** 기반으로 설계된 백엔드 프로젝트입니다.
-
-이 Wiki는 프로젝트의 아키텍처, 코어 모듈, 개발 컨벤션 및 운영 가이드를 제공합니다.
-
----
-
-# 🧭 Getting Started
+## 🧭 Getting Started
 
 > 프로젝트를 처음 접한다면 아래 문서부터 읽어주세요.
 
@@ -24,7 +26,7 @@ RAIO Backend는 **Hexagonal Architecture**, **Multi Module**, **Domain-Driven De
 
 ---
 
-# 🏛️ Architecture
+## 🏛️ Architecture
 
 > RAIO Backend의 설계 철학
 
@@ -38,7 +40,7 @@ RAIO Backend는 **Hexagonal Architecture**, **Multi Module**, **Domain-Driven De
 
 ---
 
-# 🧱 Core Modules
+## 🧱 Core Modules
 
 > 공통 모듈 설명
 
@@ -52,62 +54,45 @@ RAIO Backend는 **Hexagonal Architecture**, **Multi Module**, **Domain-Driven De
 
 ---
 
-# 💳 Domain
+## 💳 Domain
 
 > 각 도메인 설명
 
 | Domain | Description |
 |--------|-------------|
-| 💰 [[Payment]] | 결제 |
+| 💰 [[Payment Guide\|Payment]] | 결제 · 지갑 · 정산 |
 | 👤 [[User]] | 회원 |
 | 🎁 [[Donation]] | 후원 |
-| 💬 [[Chat]] | 채팅 |
+| 💬 [[Chat]] | 채팅 · 모더레이션 |
 | 📺 [[Stream]] | 방송 |
 
 ---
 
-# 📚 Guides
+## 📚 Guides
 
 > 개발자를 위한 가이드
 
 | Guide | Description |
 |-------|-------------|
 | 📘 [[Batch Guide]] | Batch 개발 가이드 |
-| 💳 [[Payment Guide]] | Payment 개발 가이드 |
+| 💳 [[Payment Guide]] | 결제 도메인 구조 · API · 부하테스트 |
 | 🚀 [[Deployment]] | Railway 배포 |
 | 🛡️ [[Security]] | 보안 정책 |
 
 ---
 
-# 📊 Project Principles
+## 📊 Project Principles
 
-✔️ Hexagonal Architecture
-
-✔️ Domain Driven Design
-
-✔️ Multi Module
-
-✔️ Spring Boot 3
-
-✔️ Java 21
-
-✔️ gRPC
-
-✔️ Spring Batch
-
-✔️ PostgreSQL
-
-✔️ Docker
-
-✔️ Railway
+| | | |
+|---|---|---|
+| ✔️ Hexagonal Architecture | ✔️ Domain-Driven Design | ✔️ Multi Module |
+| ✔️ Spring Boot 3 · Java 21 | ✔️ gRPC 서비스 간 통신 | ✔️ Spring Batch |
+| ✔️ PostgreSQL | ✔️ Docker | ✔️ Railway |
 
 ---
 
-# ❤️ Philosophy
+## ❤️ Philosophy
 
 > "No Silver Bullet"
 
-최신 기술을 사용하는 것보다,
-비즈니스 변화에 유연하게 대응할 수 있는 구조를 만드는 것을 목표로 합니다.
-
-RAIO는 기능보다 **Architecture**를 먼저 고민합니다.
+최신 기술을 사용하는 것보다, 비즈니스 변화에 유연하게 대응할 수 있는 구조를 만드는 것을 목표로 합니다. RAIO는 기능보다 **Architecture**를 먼저 고민합니다.

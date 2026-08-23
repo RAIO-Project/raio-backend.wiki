@@ -1,51 +1,36 @@
 # 🚀 RAIO Backend
 
-## 🏠 Home
-
-- [[Home]]
+**[[Home]]**
 
 ---
 
-## 📖 Getting Started
-
+### 📖 Getting Started
 - 📦 [[Project Structure]]
 - 🛠️ [[Development Environment]]
 - 📑 [[Coding Convention]]
 
----
-
-## 🏛️ Architecture
-
+### 🏛️ Architecture
 - 🏗️ [[Hexagonal Architecture]]
 - 🧩 [[Multi Module]]
 - 🔄 [[CQRS]]
 - 🌐 [[gRPC]]
 - ⚙️ [[Batch Architecture]]
 
----
-
-## 🧱 Core Modules
-
+### 🧱 Core Modules
 - ⚙️ [[Batch Core]]
 - 📡 [[gRPC Core]]
 - 🗄️ [[JPA Core]]
 - 🌍 [[Common]]
 - 🚨 [[Exception]]
 
----
-
-## 💳 Domains
-
-- 💰 [[Payment]]
+### 💳 Domains
+- 💰 [[Payment Guide\|Payment]]
 - 👤 [[User]]
 - 🎁 [[Donation]]
 - 💬 [[Chat]]
 - 📺 [[Stream]]
 
----
-
-## 📚 Guides
-
+### 📚 Guides
 - 📘 [[Batch Guide]]
 - 💳 [[Payment Guide]]
 - 🚀 [[Deployment]]
