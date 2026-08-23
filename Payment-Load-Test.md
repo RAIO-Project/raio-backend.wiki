@@ -65,7 +65,7 @@ pending: 0,  0, 30, 30, 30, 30, 30, 30, 30, 30, 30, 0, ...   ← 대기열도 �
 드래그 앤 드롭하면 자동으로 업로드되고 아래와 같은 형식으로 삽입된다.
 -->
 
-<img width="1845" height="959" alt="image" src="https://github.com/user-attachments/assets/f6e0f0ab-ba94-486f-9240-8259651ba0d9" />
+<img width="1400" height="500" alt="image" src="https://github.com/user-attachments/assets/50053626-d9e1-41e2-8661-a3aaa97c1b2a" />
 
 > [!NOTE]
 > 위 스크린샷 — active가 풀 최댓값(20)에, pending이 30에 못 박힌 채 부하가 끝날 때까지 단 한 칸도 움직이지 않는다. 정상적인 "풀 부족"이라면 완료되는 요청이 생길 때마다 두 값이 오르내려야 하므로, 이 완전한 수평선 자체가 데드락의 증거다.
