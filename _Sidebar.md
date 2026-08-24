@@ -33,5 +33,6 @@
 ### 📚 Guides
 - 📘 [[Batch Guide]]
 - 🔥 [[Payment Load Test]]
+- 🔧 [[Payment Connection Pool Fix]]
 - 🚀 [[Deployment]]
 - 🛡️ [[Security]]

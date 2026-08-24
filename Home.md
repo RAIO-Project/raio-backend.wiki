@@ -75,7 +75,8 @@ RAIO Backend는 **Hexagonal Architecture**, **Multi Module**, **Domain-Driven De
 | Guide | Description |
 |-------|-------------|
 | 📘 [[Batch Guide]] | Batch 개발 가이드 |
-| 🔥 [[Payment Load Test]] | Mock PG로 찾은 커넥션 풀 데드락 |
+| 🔥 [[Payment Load Test]] | Mock PG로 찾은 커넥션 풀 순환대기 데드락 |
+| 🔧 [[Payment Connection Pool Fix]] | 순환대기 개선 검증 — 버그 vs 수정 A/B, 동시성 사다리 |
 | 🚀 [[Deployment]] | Railway 배포 |
 | 🛡️ [[Security]] | 보안 정책 |
 

@@ -201,7 +201,7 @@ prepare는 순수 DB 쓰기(외부 호출 없음)라 실패 지점이 거의 없
 
 ## 부하테스트
 
-`POST /payment/payments/confirm`은 외부 PG(Toss)를 실제로 호출하기 때문에 그동안 부하테스트 대상에서 제외되어 있었다. Mock PG를 만들어 confirm까지 포함한 전체 흐름을 부하테스트했고, 풀 크기로는 해결되지 않는 **커넥션 풀 자기잠식 데드락**을 찾았다 — 조사 과정과 Grafana/Prometheus 증적은 별도 페이지에 정리했다.
+`POST /payment/payments/confirm`은 외부 PG(Toss)를 실제로 호출하기 때문에 그동안 부하테스트 대상에서 제외되어 있었다. Mock PG를 만들어 confirm까지 포함한 전체 흐름을 부하테스트했고, 풀 크기로는 해결되지 않는 **커넥션 풀 순환대기 데드락**을 찾았다 — 조사 과정과 Grafana/Prometheus 증적은 별도 페이지에 정리했다.
 
 **➡️ 자세한 내용: [[Payment Load Test]]**
 
@@ -232,7 +232,7 @@ prepare는 순수 DB 쓰기(외부 호출 없음)라 실패 지점이 거의 없
 | 구분 | 항목 |
 |---|---|
 | ✅ 검증됨 | 지갑 잔액 원자적 UPDATE (충전/환불), Toss 어댑터 계약, confirm 부하 143/144 성공(하네스 버그 수정 후) |
-| ⚠️ 실제 결함 | confirm Tx2의 gRPC 블로킹 호출로 인한 커넥션 풀 자기잠식 데드락 (풀 크기로 해결 불가) |
+| ⚠️ 실제 결함 | confirm Tx2의 gRPC 블로킹 호출로 인한 커넥션 풀 순환대기 데드락 (풀 크기로 해결 불가) |
 | ⚠️ 실제 결함 | 후원(donate) 포인트 차감 멱등성 미동작 — 체크와 저장이 다른 sourceId를 봄 |
 | 🚧 미배선 | 정산 계산 배치(`settlementCalculateJob`)가 어떤 실행 앱에도 포함되어 있지 않음 |
 | 🚧 스텁 | `SettlementDonationQueryPort` — 후원 서비스에 실제로 미정산 내역을 물어보지 않고 항상 빈 목록 반환 |
