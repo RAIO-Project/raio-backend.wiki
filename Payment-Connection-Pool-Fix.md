@@ -60,9 +60,9 @@ walletCommandPort.increaseWalletBalance(...);
 
 | | |
 |---|---|
-| **HTTP 요청 수 (RPS)** — 200 급감, 500 등장 | `![버그-30-RPS](이미지1_여기)` |
-| **평균 응답시간** — confirm 30초, prepare 20.8초에 고정 | `![버그-30-응답시간](이미지2_여기)` |
-| **HikariCP 커넥션** — 대기(pending) 30에 완전히 고정, 회복 없음 | `![버그-30-HikariCP](이미지3_여기)` |
+| **HTTP 요청 수 (RPS)** — 200 급감, 500 등장 | <img width="800" alt="버그-30-RPS" src="https://github.com/user-attachments/assets/c355177d-3c39-444b-9f01-0801142c1246" /> |
+| **평균 응답시간** — confirm 30초, prepare 20.8초에 고정 | <img width="800" alt="버그-30-응답시간" src="https://github.com/user-attachments/assets/59f211de-47c5-40b5-9505-e688d4986ea1" /> |
+| **HikariCP 커넥션** — 대기(pending) 30에 완전히 고정, 회복 없음 | <img width="800" alt="버그-30-HikariCP" src="https://github.com/user-attachments/assets/ed85858e-ba8e-492d-8e2b-54e15725e3d4" /> |
 
 </details>
 
@@ -71,9 +71,9 @@ walletCommandPort.increaseWalletBalance(...);
 
 | | |
 |---|---|
-| **HTTP 요청 수 (RPS)** — 200 위주, 500 소량 | `![수정-30-RPS](이미지4_여기)` |
-| **평균 응답시간** — 피크(confirm 30초 근접) 이후 9초대까지 회복 | `![수정-30-응답시간](이미지5_여기)` |
-| **HikariCP 커넥션** — 대기 30 플래토가 약 45초 후 자연스럽게 풀림 | `![수정-30-HikariCP](이미지6_여기)` |
+| **HTTP 요청 수 (RPS)** — 200 위주, 500 소량 | <img width="800" alt="수정-30-RPS" src="https://github.com/user-attachments/assets/e8d7cb1a-61a8-4de3-b3ca-06c931a6e6b7" /> |
+| **평균 응답시간** — 피크(confirm 30초 근접) 이후 9초대까지 회복 | <img width="800" alt="수정-30-응답시간" src="https://github.com/user-attachments/assets/5a2e6d66-5bed-48db-bb1a-0c18f1c503b0" /> |
+| **HikariCP 커넥션** — 대기 30 플래토가 약 45초 후 자연스럽게 풀림 | <img width="800" alt="수정-30-HikariCP" src="https://github.com/user-attachments/assets/f7c200b6-7267-43d4-8a43-51aae22c1f53" /> |
 
 </details>
 
@@ -97,9 +97,9 @@ walletCommandPort.increaseWalletBalance(...);
 
 | | |
 |---|---|
-| **HTTP 요청 수 (RPS)** | `![수정-50-RPS](이미지7_여기)` |
-| **평균 응답시간** — confirm·prepare 모두 30초 근처에서 끝까지 고정 | `![수정-50-응답시간](이미지8_여기)` |
-| **HikariCP 커넥션** — 대기 50 플래토 | `![수정-50-HikariCP](이미지9_여기)` |
+| **HTTP 요청 수 (RPS)** | <img width="800" alt="수정-50-RPS" src="https://github.com/user-attachments/assets/4b120e8a-fe53-4f6e-bcdf-7cc9f35e3537" /> |
+| **평균 응답시간** — confirm·prepare 모두 30초 근처에서 끝까지 고정 | <img width="800" alt="수정-50-응답시간" src="https://github.com/user-attachments/assets/7d55d6bf-eb7b-4869-af33-3fd832c56ee7" /> |
+| **HikariCP 커넥션** — 대기 50 플래토 | <img width="800" alt="수정-50-HikariCP" src="https://github.com/user-attachments/assets/65ee1f21-1dfa-4096-86c9-b4dfc7ec4aa5" /> |
 
 </details>
 
@@ -108,9 +108,9 @@ walletCommandPort.increaseWalletBalance(...);
 
 | | |
 |---|---|
-| **HTTP 요청 수 (RPS)** — 500 비중이 눈에 띄게 커짐 | `![수정-100-RPS](이미지10_여기)` |
-| **평균 응답시간** — confirm·prepare 모두 30초대에 장시간 고정 | `![수정-100-응답시간](이미지11_여기)` |
-| **HikariCP 커넥션** — 대기가 스레드 수와 같은 100까지 치솟음 | `![수정-100-HikariCP](이미지12_여기)` |
+| **HTTP 요청 수 (RPS)** — 500 비중이 눈에 띄게 커짐 | <img width="800" alt="수정-100-RPS" src="https://github.com/user-attachments/assets/5461dec9-ca37-482f-975e-34e0c05c83c6" /> |
+| **평균 응답시간** — confirm·prepare 모두 30초대에 장시간 고정 | <img width="800" alt="수정-100-응답시간" src="https://github.com/user-attachments/assets/f1d7d754-229b-46d9-b70f-8ec4ed54c3af" /> |
+| **HikariCP 커넥션** — 대기가 스레드 수와 같은 100까지 치솟음 | <img width="800" alt="수정-100-HikariCP" src="https://github.com/user-attachments/assets/d9a6400f-3821-4b98-a5ce-a4dc9a065d4b" /> |
 
 </details>
 
